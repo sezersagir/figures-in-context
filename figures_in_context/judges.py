@@ -60,13 +60,11 @@ def judge_text(judge, case, answer, check):
             f"<numbers_needed_for_the_correct_solution>\n{numbers}\n</numbers_needed_for_the_correct_solution>",
         ]
     elif judge == "calculation":
-        outcome = "correct" if check["result_correct"] else f"WRONG (answer gave {check['ai_value']} {check['ai_unit']})"
         parts = [
             f"<question>\n{t['question']}\n</question>",
             f"<reference_solution>{solution}</reference_solution>",
             f"<reference_working>\n{_bullets(t['working'])}\n</reference_working>",
             f"<known_traps>\n{_bullets(t.get('traps', []))}\n</known_traps>",
-            f"<exact_comparison_result>{outcome}</exact_comparison_result>",
         ]
     else:
         parts = [

@@ -3,7 +3,7 @@
 import unittest
 from decimal import Decimal
 
-from figures_in_context.check import compare, read_result
+from figures_in_context.check import check_answer, compare, read_result
 
 EXACT = {"value": "32334339.375", "unit": "GBP", "decimals": None, "exact": True}
 ROUNDED = {"value": "7.29", "unit": "%", "decimals": 2, "exact": False}
@@ -33,6 +33,43 @@ class ReadResult(unittest.TestCase):
         self.assertEqual(read_result("RESULT: 5614779")[2], "unit missing")
         self.assertEqual(read_result("RESULT: about five EUR")[2], "number not readable")
         self.assertEqual(read_result("RESULT: 1,5 EUR")[2], "number not readable")
+
+    def test_note_after_unit_is_ignored(self):
+        self.assertEqual(read_result("RESULT: 130522.25 GBP (rounded)"), (Decimal("130522.25"), "GBP", None))
+        self.assertEqual(read_result("RESULT: 7.29 % (restated basis)."), (Decimal("7.29"), "%", None))
+
+    def test_space_thousands_separator(self):
+        self.assertEqual(read_result("RESULT: 1 345 925.4 EUR"), (Decimal("1345925.4"), "EUR", None))
+        self.assertEqual(read_result("RESULT: 1\u202f345\u202f925.4 EUR")[0], Decimal("1345925.4"))
+
+    def test_typographic_minus(self):
+        self.assertEqual(read_result("RESULT: \u22125.2 %")[0], Decimal("-5.2"))
+
+    def test_unknown_unit_is_a_format_error_not_a_wrong_result(self):
+        self.assertTrue(read_result("RESULT: 1.5e6 EUR")[2].startswith("unit not readable"))
+        self.assertTrue(read_result("RESULT: 7.29 % restated")[2].startswith("unit not readable"))
+
+    def test_expected_unit_is_accepted(self):
+        self.assertEqual(read_result("RESULT: 4.2 EUR per share", "EUR per share")[2], None)
+
+
+class Truncated(unittest.TestCase):
+    CASE = {"reference_answer": EXACT}
+
+    def answer(self, stop_reason):
+        return {"case_id": "X", "model": "m", "repetition": 1, "stop_reason": stop_reason,
+                "answer_text": "Working ...\nRESULT: 32334339.375 GBP"}
+
+    def test_cut_off_answer_is_marked(self):
+        for reason in ("max_tokens", "incomplete", "MAX_TOKENS"):
+            c = check_answer(self.answer(reason), self.CASE)
+            self.assertFalse(c["format_ok"])
+            self.assertTrue(c["truncated"])
+
+    def test_complete_answer(self):
+        c = check_answer(self.answer("end_turn"), self.CASE)
+        self.assertTrue(c["result_correct"])
+        self.assertFalse(c["truncated"])
 
 
 class Compare(unittest.TestCase):

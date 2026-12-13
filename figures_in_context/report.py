@@ -85,6 +85,10 @@ def run(run_dir, config, cases):
             scored.append((c, [], "done"))
 
     valid = [a for a in scored if a[2] != "format"]
+    cut = sum(1 for a in scored if a[0].get("truncated"))
+    if cut:
+        notes.append(f"{cut} answers were cut off at the token limit. They are not part of the error rate; "
+                     "raise max_tokens and run them again, or read the worst-case rate.")
     open_cases = sum(1 for a in valid if a[2] == "provisional")
     if open_cases:
         notes.append(f"{open_cases} cases sent to a human are not reviewed yet and only scored provisionally.")
@@ -112,6 +116,10 @@ def run(run_dir, config, cases):
         z.append(f"- **Corrected error rate** (adjusted for the judge miss rate): {corrected:.1%}")
     z.append(f"- **Format error rate** (separate, not part of the error rate): "
              f"{rate(len(scored) - len(valid), len(scored))}")
+    truncated = sum(1 for a in scored if a[0].get("truncated"))
+    z.append(f"- **Truncated answers** (token limit reached, counted as format errors): {rate(truncated, len(scored))}")
+    z.append(f"- **Error rate counting format errors as wrong** (worst case): "
+             f"{rate(wrong + len(scored) - len(valid), len(scored))}")
     z.append(f"- **Judge miss rate** (sample): {rate(missed, len(sample)) if sample else 'no reviewed sample yet'}\n")
 
     for title, key in [("model", lambda c: c["model"]),

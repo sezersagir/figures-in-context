@@ -131,7 +131,6 @@ const NAMES = {
   calculation_error: "Calculation error",
   missing_information: "Missing information",
 };
-const JUDGES = {numbers: "Numbers judge", calculation: "Calculation judge", plausibility: "Plausibility judge"};
 let CASES = [], TYPES = [], current = 0;
 const $ = id => document.getElementById(id);
 
@@ -177,13 +176,6 @@ function showCase(){
   const ai = aiValue(c);
   const [expectedHtml, actualHtml] = aligned(refValue || "", ai.value);
   const correct = (c.python_result || "").startsWith("correct");
-  const findings = (c.judge_findings || "").split("\n").filter(Boolean).map(line => {
-    const m = /^\[(\w+)\]\s+(FLAG|ok)\s*([\w,]*):\s*(.*)$/s.exec(line);
-    if (!m) return `<div class="finding">${esc(line)}</div>`;
-    const name = JUDGES[m[1]] || m[1];
-    const type = m[3] ? `<span class="type">${esc(m[3])}</span>` : "";
-    return `<div class="finding ${m[2] === "FLAG" ? "flag" : "ok"}"><b>${name}</b> ${m[2] === "FLAG" ? "reports" : "ok"}${type}<br>${esc(m[4])}</div>`;
-  }).join("");
   const traps = (c.traps || "").split(" | ").filter(Boolean).map(x => `<li>${esc(x)}</li>`).join("");
 
   $("main").innerHTML = `<article class="case">
@@ -196,9 +188,7 @@ function showCase(){
     </dl>
     <div class="columns">
       <section><h2>The AI's answer</h2><div class="answer">${esc(c.answer_text)}</div></section>
-      <section><h2>Judge findings</h2>${findings}
-        ${traps ? `<h2 style="margin-top:1rem">Known traps in this test case</h2><ul class="traps">${traps}</ul>` : ""}
-      </section>
+      <section>${traps ? `<h2>Known traps in this test case</h2><ul class="traps">${traps}</ul>` : ""}</section>
     </div>
     <details id="doc"><summary>Show document (${esc(c.document_file)}, page ${esc(c.document_page)}) · key D</summary><div class="document">${esc(c.document)}</div></details>
   </article>`;

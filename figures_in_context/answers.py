@@ -55,7 +55,9 @@ def run(run_dir, config, cases):
             "stop_reason": result["stop_reason"],
             "timestamp": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         })
-        value, unit, format_error = check.read_result(result["text"])
+        value, unit, format_error = check.read_result(result["text"], case["reference_answer"]["unit"])
+        if result["stop_reason"] in check.TRUNCATED:
+            format_error = "truncated: token limit reached"
         data.log(run_dir, "answer", step="answer", **d,
                  duration_s=round(time.monotonic() - start, 1), attempts=result.get("attempts", 1),
                  tokens_in=result["tokens_in"], tokens_out=result["tokens_out"],

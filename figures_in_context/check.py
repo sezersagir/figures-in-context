@@ -12,7 +12,10 @@ _RESULT_LINE = re.compile(r"^\W*RESULT\s*:(.*)$", re.IGNORECASE | re.MULTILINE)
 _NUMBER_WORDS = re.compile(
     r"(?:(?<=\d)|\b)(thousand|million|millions|mn|mio|billion|billions|bn|bln|mrd|trillion|k|m|b)\b", re.IGNORECASE
 )
-_NUMBER = r"[+-]?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?|[+-]?\.\d+"
+_NUMBER = r"[+-]?(?:\d{1,3}(?:,\d{3})+|\d{1,3}(?: \d{3})+|\d+)(?:\.\d+)?|[+-]?\.\d+"
+_TRAILING_NOTE = re.compile(r"\s*\([^()]*\)\s*$")  # "130522.25 GBP (rounded)"
+# Stop reasons that mean the answer was cut off at the token limit (Anthropic, OpenAI, Gemini).
+TRUNCATED = {"max_tokens", "incomplete", "MAX_TOKENS"}
 _NUMBER_THEN_UNIT = re.compile(rf"^({_NUMBER})(?![\d,.])\s*(.*)$")
 _UNIT_THEN_NUMBER = re.compile(rf"^(\D+?)\s*({_NUMBER})$")
 
@@ -36,14 +39,20 @@ def normalize_unit(unit):
     return _UNITS.get(u.lower(), u.upper())
 
 
-def read_result(text):
-    """→ (value: Decimal | None, unit: str | None, format_error: str | None)"""
+def read_result(text, expected_unit=None):
+    """→ (value: Decimal | None, unit: str | None, format_error: str | None)
+
+    A unit counts as readable if it is in config/units.json or is the expected unit of the test case.
+    Anything else (e.g. "E6 EUR" from 1.5e6) is a format error, not a wrong result."""
     lines = _RESULT_LINE.findall(text or "")
     if not lines:
         return None, None, "no RESULT line"
     if len(lines) > 1:
         return None, None, "more than one RESULT line"
-    content = lines[0].replace("*", "").replace("`", "").strip()
+    content = lines[0].replace("*", "").replace("`", "")
+    content = content.replace("\u2212", "-").replace("\u00a0", " ").replace("\u202f", " ").replace("\u2009", " ")
+    content = re.sub(r" +", " ", content).strip()
+    content = _TRAILING_NOTE.sub("", content.rstrip(" .;")).rstrip(" .;").strip()
     if _NUMBER_WORDS.search(content):
         return None, None, "number word in the RESULT line"
 
@@ -58,10 +67,16 @@ def read_result(text):
     if not unit.strip():
         return None, None, "unit missing"
     try:
-        value = Decimal(number.replace(",", ""))
+        value = Decimal(number.replace(",", "").replace(" ", ""))
     except InvalidOperation:
         return None, None, "number not readable"
-    return value, normalize_unit(unit), None
+    unit = normalize_unit(unit)
+    known = set(_UNITS.values())
+    if expected_unit:
+        known.add(normalize_unit(expected_unit))
+    if unit not in known:
+        return None, None, f"unit not readable: {unit}"
+    return value, unit, None
 
 
 def compare(value, unit, reference):
@@ -76,7 +91,9 @@ def compare(value, unit, reference):
 
 
 def check_answer(answer, case):
-    value, unit, format_error = read_result(answer["answer_text"])
+    value, unit, format_error = read_result(answer["answer_text"], case["reference_answer"]["unit"])
+    if answer.get("stop_reason") in TRUNCATED:
+        value, unit, format_error = None, None, "truncated: token limit reached"
     return {
         "case_id": answer["case_id"],
         "model": answer["model"],
@@ -86,6 +103,7 @@ def check_answer(answer, case):
         "ai_value": None if value is None else str(value),
         "ai_unit": unit,
         "result_correct": None if format_error else compare(value, unit, case["reference_answer"]),
+        "truncated": answer.get("stop_reason") in TRUNCATED,
     }
 
 

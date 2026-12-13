@@ -3,6 +3,9 @@
 correct and no judge flags     → done
 otherwise                      → human
 a sample of the "done" answers → human (looks exactly the same to the reviewer)
+
+The reviewer is blind: no model, no routing reason and no judge findings in review_queue.csv.
+Judge findings would give the sample away (all "ok"). They stay in review_internal.csv.
 """
 
 import csv
@@ -16,7 +19,7 @@ DELIMITER = ";"  # Excel in many European locales opens semicolon CSV correctly
 
 REVIEW_COLUMNS = [
     "case_no", "case_id", "question", "reference_answer", "python_result", "answer_text",
-    "traps", "judge_findings", "final_error_types", "comment", "reviewer", "checked",
+    "traps", "final_error_types", "comment", "reviewer", "checked",
 ]
 
 
@@ -65,7 +68,7 @@ def run(run_dir, config, cases):
     with open(run_dir / "review_queue.csv", "w", newline="", encoding="utf-8-sig") as f_review, \
          open(run_dir / "review_internal.csv", "w", newline="", encoding="utf-8-sig") as f_internal:
         review = csv.DictWriter(f_review, REVIEW_COLUMNS, delimiter=DELIMITER)
-        internal = csv.DictWriter(f_internal, ["case_no", "case_id", "model", "repetition", "reason"],
+        internal = csv.DictWriter(f_internal, ["case_no", "case_id", "model", "repetition", "reason", "judge_findings"],
                                   delimiter=DELIMITER)
         review.writeheader()
         internal.writeheader()
@@ -83,12 +86,12 @@ def run(run_dir, config, cases):
                                  + f" (AI: {c['ai_value']} {c['ai_unit']})",
                 "answer_text": answers[key]["answer_text"],
                 "traps": " | ".join(t.get("traps", [])),
-                "judge_findings": "\n".join(findings),
                 "final_error_types": "wrong_result" if not c["result_correct"] else "",
                 "comment": "", "reviewer": "", "checked": "",
             })
             internal.writerow({"case_no": no, "case_id": c["case_id"], "model": c["model"],
-                               "repetition": c["repetition"], "reason": reason})
+                               "repetition": c["repetition"], "reason": reason,
+                               "judge_findings": "\n".join(findings)})
 
     data.log(run_dir, "info", f"Routing: {len(done)} done, {len(to_human)} to a human, "
                               f"{len(sample)} sample, {len(checks) - len(valid)} format errors.")

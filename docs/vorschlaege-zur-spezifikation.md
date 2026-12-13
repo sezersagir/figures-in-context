@@ -1,6 +1,6 @@
-# Vorschläge zur SPEZIFIKATION.md (aus dem Architektur-Thread)
+# Vorschläge zur SPEC.md (aus dem Architektur-Thread)
 
-Die Spezifikation gehört dem Thread „Figures in Context Konzept“. Hier stehen nur Vorschläge; übernommen wird, was hero entscheidet. Begründungen stehen in [ARCHITEKTUR.md](ARCHITEKTUR.md).
+Die Spezifikation gehört dem Thread „Figures in Context Konzept“. Hier stehen nur Vorschläge; übernommen wird, was hero entscheidet. Begründungen stehen in [ARCHITECTURE.md](ARCHITECTURE.md).
 
 1. **„Offen: Technik“ schließen:** Python 3.11+, offizielle SDKs der drei Anbieter, Testfälle als JSON (Format des Testfall-Threads), Dokumente als Markdown, Laufdaten als JSONL, Review als CSV. Details: ARCHITEKTUR.md, Abschnitt 4.
 

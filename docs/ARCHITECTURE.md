@@ -146,7 +146,7 @@ from DONE: draw sample                      → HUMAN (reason "sample")
 First version: **a CSV file** that is opened in Excel or Google Sheets. No dedicated tool needed.
 
 Columns in `review_queue.csv`:
-`case_no`, `case_id`, `question`, `reference_answer`, `answer_text`, `python_result`, `traps` (known sources of error), `judge_findings` (all three combined), → to fill in: `final_error_types` (list, empty = no errors), `comment`, `reviewer`.
+`case_no`, `case_id`, `question`, `reference_answer`, `answer_text`, `python_result`, `traps` (known sources of error), → to fill in: `final_error_types` (list, empty = no errors), `comment`, `reviewer`. Judge findings are deliberately not shown to the reviewer (they would reveal which cases are from the sample); they are kept in `review_internal.csv`.
 
 Not in the file: the model name (the reviewer should not know which model they are rating) and whether the case is a sample case. Both stay linked internally via `case_no`.
 
