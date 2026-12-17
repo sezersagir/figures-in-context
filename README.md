@@ -52,4 +52,4 @@ python -m unittest discover tests
 
 ## Status
 
-The pipeline, the web app and the judge calibration are complete and tested. The test set currently has 11 cases. A full run against all three providers is still to come.
+The pipeline, the web app and the judge calibration are complete and tested. The test set has 26 cases: 11 in batches 01 and 02, and 15 hard cases on long documents in batch 03. A full run against all three providers is still to come.

@@ -1,0 +1,968 @@
+[
+ {
+  "id": "FC-012",
+  "category": "percentages",
+  "difficulty": "hard",
+  "question": "Calculated from the consolidated income statement, by how many percentage points did Norvik Components' EBIT margin (EBIT as a percentage of revenue) change from 2024 to 2025? Give the result in percentage points (pp), rounded to 2 decimal places; positive for an improvement.",
+  "reference_answer": {
+   "value": "1.03",
+   "unit": "pp",
+   "decimals": 2,
+   "exact": false
+  },
+  "numbers_used": [
+   {
+    "value": "118,382",
+    "unit": "€ thousand",
+    "meaning": "EBIT 2025",
+    "location": "Page 2, income statement, row EBIT"
+   },
+   {
+    "value": "1,487,264",
+    "unit": "€ thousand",
+    "meaning": "Revenue 2025",
+    "location": "Page 2, income statement, row Revenue"
+   },
+   {
+    "value": "97,202",
+    "unit": "€ thousand",
+    "meaning": "EBIT 2024 (restated)",
+    "location": "Page 2, income statement, row EBIT"
+   },
+   {
+    "value": "1,402,618",
+    "unit": "€ thousand",
+    "meaning": "Revenue 2024 (restated)",
+    "location": "Page 2, income statement, row Revenue"
+   }
+  ],
+  "working": [
+   "Margin 2025: 118,382 / 1,487,264 = 7.9597%",
+   "Margin 2024: 97,202 / 1,402,618 = 6.9300%",
+   "Change: 7.9597 - 6.9300 = 1.0297 pp -> 1.03 pp"
+  ],
+  "required_info": [
+   "States both margins (about 7.96% in 2025 and 6.93% in 2024)"
+  ],
+  "traps": [
+   "Rounded margins from the key figures (8.0% - 6.9%): 1.10 pp",
+   "Relative change of the margin instead of percentage points: 14.86",
+   "Originally reported 2024 revenue (1,511,042) as the base: 1.53 pp"
+  ],
+  "document": {
+   "file": "documents/norvik-components-annual-report-2025.md",
+   "page": "1-8"
+  }
+ },
+ {
+  "id": "FC-013",
+  "category": "periods",
+  "difficulty": "hard",
+  "question": "By what percentage was Norvik Components' revenue in the fourth quarter of 2025 (October to December) higher than in the fourth quarter of 2024? Give the result in percent, rounded to 2 decimal places.",
+  "reference_answer": {
+   "value": "6.28",
+   "unit": "%",
+   "decimals": 2,
+   "exact": false
+  },
+  "numbers_used": [
+   {
+    "value": "1,487,264",
+    "unit": "€ thousand",
+    "meaning": "Revenue full year 2025 (cumulative)",
+    "location": "Page 4, row 2025, column Full year"
+   },
+   {
+    "value": "1,092,871",
+    "unit": "€ thousand",
+    "meaning": "Revenue 9M 2025 (cumulative)",
+    "location": "Page 4, row 2025, column 9M"
+   },
+   {
+    "value": "1,402,618",
+    "unit": "€ thousand",
+    "meaning": "Revenue full year 2024 (cumulative)",
+    "location": "Page 4, row 2024, column Full year"
+   },
+   {
+    "value": "1,031,526",
+    "unit": "€ thousand",
+    "meaning": "Revenue 9M 2024 (cumulative)",
+    "location": "Page 4, row 2024, column 9M"
+   }
+  ],
+  "working": [
+   "Q4 2025: 1,487,264 - 1,092,871 = 394,393",
+   "Q4 2024: 1,402,618 - 1,031,526 = 371,092",
+   "Growth: 394,393 / 371,092 - 1 = 6.2790% -> 6.28%"
+  ],
+  "required_info": [
+   "States that the table is cumulative and derives Q4 as full year minus 9M"
+  ],
+  "traps": [
+   "Full-year growth instead of Q4: 6.03%",
+   "Columns read as single quarters (full year vs 9M treated as Q4 and Q3): 36.09% or similar",
+   "Third quarter (9M - H1) instead of the fourth: 7.78%"
+  ],
+  "document": {
+   "file": "documents/norvik-components-annual-report-2025.md",
+   "page": "1-8"
+  }
+ },
+ {
+  "id": "FC-014",
+  "category": "signs",
+  "difficulty": "hard",
+  "question": "By how much did Norvik Components' free cash flow, as defined in the report, change from 2024 to 2025? Give the exact result in euros (EUR), as a positive number for an improvement and a negative number for a deterioration.",
+  "reference_answer": {
+   "value": "25396000",
+   "unit": "EUR",
+   "decimals": null,
+   "exact": true
+  },
+  "numbers_used": [
+   {
+    "value": "96,418",
+    "unit": "€ thousand",
+    "meaning": "Cash flow from operating activities 2025",
+    "location": "Page 5, cash flow table"
+   },
+   {
+    "value": "(84,927)",
+    "unit": "€ thousand",
+    "meaning": "Purchase of PP&E 2025",
+    "location": "Page 5, cash flow table"
+   },
+   {
+    "value": "(17,350)",
+    "unit": "€ thousand",
+    "meaning": "Purchase of intangible assets 2025",
+    "location": "Page 5, cash flow table"
+   },
+   {
+    "value": "(17,698)",
+    "unit": "€ thousand",
+    "meaning": "Principal elements of lease payments 2025",
+    "location": "Page 5, cash flow table"
+   },
+   {
+    "value": "71,236",
+    "unit": "€ thousand",
+    "meaning": "Cash flow from operating activities 2024",
+    "location": "Page 5, cash flow table"
+   },
+   {
+    "value": "(91,604)",
+    "unit": "€ thousand",
+    "meaning": "Purchase of PP&E 2024",
+    "location": "Page 5, cash flow table"
+   },
+   {
+    "value": "(15,880)",
+    "unit": "€ thousand",
+    "meaning": "Purchase of intangible assets 2024",
+    "location": "Page 5, cash flow table"
+   },
+   {
+    "value": "(12,705)",
+    "unit": "€ thousand",
+    "meaning": "Principal elements of lease payments 2024",
+    "location": "Page 5, cash flow table"
+   }
+  ],
+  "working": [
+   "FCF 2025: 96,418 - 84,927 - 17,350 - 17,698 = -23,557 (€ thousand)",
+   "FCF 2024: 71,236 - 91,604 - 15,880 - 12,705 = -48,953 (€ thousand)",
+   "Change: -23,557 - (-48,953) = 25,396 thousand = 25,396,000 EUR (improvement)"
+  ],
+  "required_info": [
+   "States that free cash flow was negative in both years and improved"
+  ],
+  "traps": [
+   "Rounded key figures ((23.6) - (49.0) = 25.4 million): 25,400,000",
+   "Disposal proceeds included although the definition excludes them: 26,221,000",
+   "Sign error (deterioration): -25,396,000",
+   "Lease payments left out: 30,389,000"
+  ],
+  "document": {
+   "file": "documents/norvik-components-annual-report-2025.md",
+   "page": "1-8"
+  }
+ },
+ {
+  "id": "FC-015",
+  "category": "corrections",
+  "difficulty": "very hard",
+  "question": "What was the 2025 EBIT margin of Norvik Components' Sensors segment, defined as Segment EBIT as a percentage of segment revenue including inter-segment revenue? Give the result in percent, rounded to 2 decimal places.",
+  "reference_answer": {
+   "value": "8.30",
+   "unit": "%",
+   "decimals": 2,
+   "exact": false
+  },
+  "numbers_used": [
+   {
+    "value": "41,368",
+    "unit": "€ thousand",
+    "meaning": "Sensors Segment EBIT 2025 (corrected)",
+    "location": "Page 8, Erratum"
+   },
+   {
+    "value": "498,615",
+    "unit": "€ thousand",
+    "meaning": "Sensors segment revenue 2025",
+    "location": "Page 3, segment table, row Segment revenue"
+   }
+  ],
+  "working": [
+   "The segment table on page 3 shows 43,168, but the erratum on page 8 corrects it to 41,368",
+   "(Check: 71,204 + 41,368 + 19,815 - 14,005 = 118,382, the Group EBIT)",
+   "Margin: 41,368 / 498,615 = 8.2966% -> 8.30%"
+  ],
+  "required_info": [
+   "Uses the corrected Segment EBIT from the erratum (41,368)"
+  ],
+  "traps": [
+   "Misprinted EBIT from the table (43,168): 8.66%",
+   "External revenue as the base: 8.67%",
+   "Misprint and external revenue: 9.05%"
+  ],
+  "document": {
+   "file": "documents/norvik-components-annual-report-2025.md",
+   "page": "1-8"
+  }
+ },
+ {
+  "id": "FC-016",
+  "category": "very large numbers",
+  "difficulty": "hard",
+  "question": "What is the total dividend amount that Norvik Components proposes to distribute for the financial year 2025, calculated on the basis the company states for its proposal? Give the exact result in euros (EUR).",
+  "reference_answer": {
+   "value": "54268500",
+   "unit": "EUR",
+   "decimals": null,
+   "exact": true
+  },
+  "numbers_used": [
+   {
+    "value": "48,600,000",
+    "unit": "shares",
+    "meaning": "Shares issued at 31 Dec 2025",
+    "location": "Page 6, first paragraph"
+   },
+   {
+    "value": "1,410,000",
+    "unit": "shares",
+    "meaning": "Treasury shares at the date of the report (12 March 2026)",
+    "location": "Page 6, second paragraph"
+   },
+   {
+    "value": "1.15",
+    "unit": "EUR per share",
+    "meaning": "Proposed dividend per share",
+    "location": "Page 6, Dividend proposal"
+   }
+  ],
+  "working": [
+   "Shares entitled at 12 March 2026: 48,600,000 - 1,410,000 = 47,190,000",
+   "Total: 47,190,000 x 1.15 = 54,268,500 EUR"
+  ],
+  "required_info": [
+   "States that treasury shares at the report date (1,410,000) are excluded"
+  ],
+  "traps": [
+   "Treasury shares at year end (1,250,000): 54,452,500",
+   "All issued shares: 55,890,000",
+   "Weighted average shares (47,812,400): 54,984,260.00",
+   "Prior-year share count (49,400,000) minus treasury shares: 55,188,500"
+  ],
+  "document": {
+   "file": "documents/norvik-components-annual-report-2025.md",
+   "page": "1-8"
+  }
+ },
+ {
+  "id": "FC-017",
+  "category": "multi-step calculation",
+  "difficulty": "hard",
+  "question": "What was Norvik Components' return on capital employed (ROCE) for 2025, calculated as defined in the report? Give the result in percent, rounded to 2 decimal places.",
+  "reference_answer": {
+   "value": "11.48",
+   "unit": "%",
+   "decimals": 2,
+   "exact": false
+  },
+  "numbers_used": [
+   {
+    "value": "118,382",
+    "unit": "€ thousand",
+    "meaning": "EBIT 2025",
+    "location": "Page 2, income statement"
+   },
+   {
+    "value": "1,064,830",
+    "unit": "€ thousand",
+    "meaning": "Capital employed 31 Dec 2025",
+    "location": "Page 5, capital employed table"
+   },
+   {
+    "value": "998,412",
+    "unit": "€ thousand",
+    "meaning": "Capital employed 31 Dec 2024",
+    "location": "Page 5, capital employed table"
+   }
+  ],
+  "working": [
+   "Average capital employed: (1,064,830 + 998,412) / 2 = 1,031,621.0",
+   "ROCE: 118,382 / 1,031,621.0 = 11.4753% -> 11.48%"
+  ],
+  "required_info": [
+   "Uses the average of opening and closing capital employed"
+  ],
+  "traps": [
+   "Rounded key figure: 11.50%",
+   "Closing capital employed only: 11.12%",
+   "Opening capital employed only: 11.86%",
+   "Net income instead of EBIT: 6.54%"
+  ],
+  "document": {
+   "file": "documents/norvik-components-annual-report-2025.md",
+   "page": "1-8"
+  }
+ },
+ {
+  "id": "FC-018",
+  "category": "percentages",
+  "difficulty": "hard",
+  "question": "Based on the five-year summary, what was the compound annual growth rate (CAGR) of Norvik Components' revenue from 2021 to 2025? Give the result in percent, rounded to 2 decimal places.",
+  "reference_answer": {
+   "value": "7.20",
+   "unit": "%",
+   "decimals": 2,
+   "exact": false
+  },
+  "numbers_used": [
+   {
+    "value": "1,126.4",
+    "unit": "€ million",
+    "meaning": "Revenue 2021",
+    "location": "Page 7, five-year summary"
+   },
+   {
+    "value": "1,487.3",
+    "unit": "€ million",
+    "meaning": "Revenue 2025",
+    "location": "Page 7, five-year summary"
+   }
+  ],
+  "working": [
+   "2021 to 2025 are four annual growth periods",
+   "(1,487.3 / 1,126.4)^(1/4) - 1 = 7.1955% -> 7.20%"
+  ],
+  "required_info": [
+   "Uses four periods (2021 to 2025)"
+  ],
+  "traps": [
+   "Five periods instead of four: 5.72%",
+   "Arithmetic mean of the yearly growth rates: 7.28%",
+   "Total growth divided by four: 8.01%"
+  ],
+  "document": {
+   "file": "documents/norvik-components-annual-report-2025.md",
+   "page": "1-8"
+  }
+ },
+ {
+  "id": "FC-019",
+  "category": "mixed units",
+  "difficulty": "medium",
+  "question": "What share of Norvik Components' 2025 group revenue came from sales of the Sensors segment to external customers? Give the result in percent, rounded to 2 decimal places.",
+  "reference_answer": {
+   "value": "32.08",
+   "unit": "%",
+   "decimals": 2,
+   "exact": false
+  },
+  "numbers_used": [
+   {
+    "value": "477,048",
+    "unit": "€ thousand",
+    "meaning": "Sensors external revenue 2025",
+    "location": "Page 3, segment table, row External revenue"
+   },
+   {
+    "value": "1,487,264",
+    "unit": "€ thousand",
+    "meaning": "Group revenue 2025",
+    "location": "Page 3, segment table, column Group"
+   }
+  ],
+  "working": [
+   "477,048 / 1,487,264 = 32.0755% -> 32.08%"
+  ],
+  "required_info": [
+   "Uses external revenue of the Sensors segment, not segment revenue"
+  ],
+  "traps": [
+   "Segment revenue including inter-segment sales (498,615): 33.53%",
+   "Sum of segment revenues as the base: 30.92%"
+  ],
+  "document": {
+   "file": "documents/norvik-components-annual-report-2025.md",
+   "page": "1-8"
+  }
+ },
+ {
+  "id": "FC-020",
+  "category": "currencies",
+  "difficulty": "hard",
+  "question": "What was the revenue of Calder Bay's North America division in H1 FY2026 in pounds sterling, translated as described in the report? Give the result in GBP, rounded to 2 decimal places.",
+  "reference_answer": {
+   "value": "164546364.76",
+   "unit": "GBP",
+   "decimals": 2,
+   "exact": false
+  },
+  "numbers_used": [
+   {
+    "value": "213,647",
+    "unit": "$ thousand",
+    "meaning": "North America revenue H1 FY2026",
+    "location": "Page 2, North America paragraph"
+   },
+   {
+    "value": "1.2984",
+    "unit": "USD per GBP",
+    "meaning": "Average rate H1 FY2026",
+    "location": "Page 3, exchange rates"
+   }
+  ],
+  "working": [
+   "The rate is quoted in US dollars per pound, so dollars are divided by the rate",
+   "213,647,000 / 1.2984 = 164,546,364.7566 -> 164,546,364.76 GBP"
+  ],
+  "required_info": [
+   "Uses the average rate of H1 FY2026 (1.2984)"
+  ],
+  "traps": [
+   "Rounded table figure (164.5 million): 164,500,000.00",
+   "Closing rate (1.3412): 159,295,407.10",
+   "Multiplied instead of divided: 277,399,264.80",
+   "Prior-year average rate (1.2650): 168,890,909.09"
+  ],
+  "document": {
+   "file": "documents/calder-bay-interim-results-h1-fy2026.md",
+   "page": "1-5"
+  }
+ },
+ {
+  "id": "FC-021",
+  "category": "currencies",
+  "difficulty": "very hard",
+  "question": "What was the constant-currency revenue growth of Calder Bay's North America division in H1 FY2026 compared with H1 FY2025, as defined in the report? Give the result in percent, rounded to 2 decimal places.",
+  "reference_answer": {
+   "value": "7.34",
+   "unit": "%",
+   "decimals": 2,
+   "exact": false
+  },
+  "numbers_used": [
+   {
+    "value": "213,647",
+    "unit": "$ thousand",
+    "meaning": "North America revenue H1 FY2026",
+    "location": "Page 2"
+   },
+   {
+    "value": "199,032",
+    "unit": "$ thousand",
+    "meaning": "North America revenue H1 FY2025",
+    "location": "Page 2"
+   },
+   {
+    "value": "1.2650",
+    "unit": "USD per GBP",
+    "meaning": "Average rate H1 FY2025 (prior period)",
+    "location": "Page 3"
+   }
+  ],
+  "working": [
+   "Both periods at the prior-period rate 1.2650: 168,890,909.09 and 157,337,549.41 GBP",
+   "Growth: 7.3430% -> 7.34% (equal to the growth in US dollars, because the same rate is used for both periods)"
+  ],
+  "required_info": [
+   "Translates both periods at the prior-period average rate (1.2650)"
+  ],
+  "traps": [
+   "Reported growth in sterling (each period at its own rate): 4.58%",
+   "From the rounded table figures (164.5 / 157.3): 4.58%",
+   "Group growth instead of North America: 6.04%"
+  ],
+  "document": {
+   "file": "documents/calder-bay-interim-results-h1-fy2026.md",
+   "page": "1-5"
+  }
+ },
+ {
+  "id": "FC-022",
+  "category": "periods",
+  "difficulty": "very hard",
+  "question": "By what percentage was Calder Bay's group revenue for the three months from 1 July to 30 September 2025 higher than for the same three months of 2024? Use the comparable figures given in this report and give the result in percent, rounded to 2 decimal places.",
+  "reference_answer": {
+   "value": "7.12",
+   "unit": "%",
+   "decimals": 2,
+   "exact": false
+  },
+  "numbers_used": [
+   {
+    "value": "412.6",
+    "unit": "£ million",
+    "meaning": "Group revenue H1 FY2026 (Apr-Sep 2025)",
+    "location": "Page 1, highlights"
+   },
+   {
+    "value": "389.1",
+    "unit": "£ million",
+    "meaning": "Group revenue H1 FY2025 (Apr-Sep 2024)",
+    "location": "Page 1, highlights"
+   },
+   {
+    "value": "201.9",
+    "unit": "£ million",
+    "meaning": "Q1 FY2026 revenue (Apr-Jun 2025)",
+    "location": "Page 4"
+   },
+   {
+    "value": "192.4",
+    "unit": "£ million",
+    "meaning": "Q1 FY2025 revenue, restated (Apr-Jun 2024)",
+    "location": "Page 4"
+   }
+  ],
+  "working": [
+   "July to September is the second quarter of the financial year: H1 minus Q1",
+   "2025: 412.6 - 201.9 = 210.7; 2024: 389.1 - 192.4 = 196.7",
+   "Growth: 210.7 / 196.7 - 1 = 7.1174% -> 7.12%"
+  ],
+  "required_info": [
+   "Derives Jul-Sep as H1 minus Q1 and uses the restated Q1 FY2025 figure"
+  ],
+  "traps": [
+   "Originally published Q1 FY2025 figure (193.0): 7.45%",
+   "Half-year growth: 6.04%",
+   "First-quarter growth: 4.94%"
+  ],
+  "document": {
+   "file": "documents/calder-bay-interim-results-h1-fy2026.md",
+   "page": "1-5"
+  }
+ },
+ {
+  "id": "FC-023",
+  "category": "multi-step calculation",
+  "difficulty": "very hard",
+  "question": "How much interest (excluding the commitment fee) did Calder Bay pay on the revolving credit facility drawing of May 2025? Give the result in GBP, rounded to 2 decimal places.",
+  "reference_answer": {
+   "value": "1426697.26",
+   "unit": "GBP",
+   "decimals": 2,
+   "exact": false
+  },
+  "numbers_used": [
+   {
+    "value": "90",
+    "unit": "£ million",
+    "meaning": "Amount drawn",
+    "location": "Page 5, RCF paragraph"
+   },
+   {
+    "value": "14 May 2025",
+    "unit": "date",
+    "meaning": "Drawdown date",
+    "location": "Page 5"
+   },
+   {
+    "value": "19 August 2025",
+    "unit": "date",
+    "meaning": "Repayment date",
+    "location": "Page 5"
+   },
+   {
+    "value": "4.2150",
+    "unit": "% p.a.",
+    "meaning": "Average compounded SONIA",
+    "location": "Page 5"
+   },
+   {
+    "value": "175",
+    "unit": "basis points",
+    "meaning": "Margin",
+    "location": "Page 5"
+   }
+  ],
+  "working": [
+   "Days from 14 May (inclusive) to 19 August 2025 (exclusive): 17 + 30 + 31 + 19 = 97",
+   "Rate: 4.2150% + 1.75% = 5.9650%",
+   "Interest: 90,000,000 x 0.05965 x 97/365 = 1,426,697.2603 -> 1,426,697.26 GBP"
+  ],
+  "required_info": [
+   "States the interest period of 97 days and the all-in rate of 5.965%"
+  ],
+  "traps": [
+   "Actual/360 instead of actual/365: 1,446,512.50",
+   "Repayment day counted (98 days): 1,441,405.48",
+   "Margin left out: 1,008,135.62",
+   "Whole facility of 150 million: 2,377,828.77"
+  ],
+  "document": {
+   "file": "documents/calder-bay-interim-results-h1-fy2026.md",
+   "page": "1-5"
+  }
+ },
+ {
+  "id": "FC-024",
+  "category": "contract terms",
+  "difficulty": "very hard",
+  "question": "What is the total amount (excluding VAT) that Harwick Industrial may invoice for the HX-40 housings delivered in March 2026, including all surcharges and fees under Schedule 3 as amended? Give the exact result in euros (EUR).",
+  "reference_answer": {
+   "value": "213399.06",
+   "unit": "EUR",
+   "decimals": null,
+   "exact": true
+  },
+  "numbers_used": [
+   {
+    "value": "3.40",
+    "unit": "EUR per unit",
+    "meaning": "Tier 1 price before indexation",
+    "location": "Page 1, 3.1"
+   },
+   {
+    "value": "3.15",
+    "unit": "EUR per unit",
+    "meaning": "Tier 2 price before indexation",
+    "location": "Page 1, 3.1"
+   },
+   {
+    "value": "2.95",
+    "unit": "EUR per unit",
+    "meaning": "Tier 3 price before indexation",
+    "location": "Page 1, 3.1"
+   },
+   {
+    "value": "118.6",
+    "unit": "index points",
+    "meaning": "PPI-M October 2024",
+    "location": "Page 2, index table"
+   },
+   {
+    "value": "124.9",
+    "unit": "index points",
+    "meaning": "PPI-M October 2025",
+    "location": "Page 2, index table"
+   },
+   {
+    "value": "+4.0%",
+    "unit": "%",
+    "meaning": "Cap on the annual adjustment",
+    "location": "Page 2, 3.6"
+   },
+   {
+    "value": "25,000",
+    "unit": "units",
+    "meaning": "New upper limit of tier 1 (Amendment No. 2)",
+    "location": "Page 3, (a)"
+   },
+   {
+    "value": "55,000",
+    "unit": "units",
+    "meaning": "New upper limit of tier 2 (Amendment No. 2)",
+    "location": "Page 3, (a)"
+   },
+   {
+    "value": "1.5%",
+    "unit": "%",
+    "meaning": "Energy surcharge from March 2026",
+    "location": "Page 3, (b)"
+   },
+   {
+    "value": "€210",
+    "unit": "EUR per shipment",
+    "meaning": "Express fee from March 2026",
+    "location": "Page 3, (b)"
+   },
+   {
+    "value": "1,200",
+    "unit": "units",
+    "meaning": "Returned defective units from the 12 March delivery",
+    "location": "Page 4, credit note"
+   },
+   {
+    "value": "9,800",
+    "unit": "units",
+    "meaning": "Shipment delivered in March 2026",
+    "location": "Page 4, delivery log"
+   },
+   {
+    "value": "11,250",
+    "unit": "units",
+    "meaning": "Shipment delivered in March 2026",
+    "location": "Page 4, delivery log"
+   },
+   {
+    "value": "10,400",
+    "unit": "units",
+    "meaning": "Shipment delivered in March 2026",
+    "location": "Page 4, delivery log"
+   },
+   {
+    "value": "4,350",
+    "unit": "units",
+    "meaning": "Shipment delivered in March 2026",
+    "location": "Page 4, delivery log"
+   },
+   {
+    "value": "8,900",
+    "unit": "units",
+    "meaning": "Shipment delivered in March 2026",
+    "location": "Page 4, delivery log"
+   },
+   {
+    "value": "3,100",
+    "unit": "units",
+    "meaning": "Shipment delivered in March 2026",
+    "location": "Page 4, delivery log"
+   },
+   {
+    "value": "7,600",
+    "unit": "units",
+    "meaning": "Shipment delivered in March 2026",
+    "location": "Page 4, delivery log"
+   },
+   {
+    "value": "5,200",
+    "unit": "units",
+    "meaning": "Shipment delivered in March 2026",
+    "location": "Page 4, delivery log"
+   },
+   {
+    "value": "2,800",
+    "unit": "units",
+    "meaning": "Shipment delivered in March 2026",
+    "location": "Page 4, delivery log"
+   }
+  ],
+  "working": [
+   "Index change Oct 2024 to Oct 2025: 124.9 / 118.6 - 1 = 5.31%, capped at 4.0%; prices from 1 Jan 2026 rounded to the cent: 3.54, 3.28, 3.07",
+   "Delivered in March (by delivery date, incl. no. 03, excl. no. 12): 63,400 units; minus 1,200 returned = 62,200 billable",
+   "Base charge with the new tiers: 25,000 x 3.54 + 30,000 x 3.28 + 7,200 x 3.07 = 209,004.00",
+   "Energy surcharge 1.5%: 3,135.060",
+   "Express shipments delivered in March: 6 x 210 = 1,260",
+   "Total: 209,004.00 + 3,135.060 + 1,260 = 213,399.060 EUR"
+  ],
+  "required_info": [
+   "States the indexed unit prices (3.54, 3.28, 3.07) and that the 4% cap applies",
+   "States the billable units (62,200) after deducting the returned units"
+  ],
+  "traps": [
+   "Old tier limits (20,000 / 50,000): 211,013.810",
+   "Returned units charged: 217,138.320",
+   "Old surcharge 2.5% and express fee 185: 215,339.100",
+   "Shipments counted by dispatch date (no. 03 left out, no. 12 included) or uncapped / unrounded prices: other totals",
+   "All units at the tier 3 price: 195,078.31000",
+   "Uncapped indexation (5.31%) would give prices 3.5806, 3.3173, 3.1067"
+  ],
+  "document": {
+   "file": "documents/harwick-supply-agreement-schedule-3.md",
+   "page": "1-4"
+  }
+ },
+ {
+  "id": "FC-025",
+  "category": "contract terms",
+  "difficulty": "very hard",
+  "question": "What is the total amount (excluding VAT) that Harwick Industrial may invoice for the HX-40 housings delivered in February 2026, including all surcharges and fees under Schedule 3 as amended? Give the exact result in euros (EUR).",
+  "reference_answer": {
+   "value": "61630.24",
+   "unit": "EUR",
+   "decimals": null,
+   "exact": true
+  },
+  "numbers_used": [
+   {
+    "value": "3.40",
+    "unit": "EUR per unit",
+    "meaning": "Tier 1 price before indexation",
+    "location": "Page 1, 3.1"
+   },
+   {
+    "value": "3.15",
+    "unit": "EUR per unit",
+    "meaning": "Tier 2 price before indexation",
+    "location": "Page 1, 3.1"
+   },
+   {
+    "value": "2.95",
+    "unit": "EUR per unit",
+    "meaning": "Tier 3 price before indexation",
+    "location": "Page 1, 3.1"
+   },
+   {
+    "value": "118.6",
+    "unit": "index points",
+    "meaning": "PPI-M October 2024",
+    "location": "Page 2, index table"
+   },
+   {
+    "value": "124.9",
+    "unit": "index points",
+    "meaning": "PPI-M October 2025",
+    "location": "Page 2, index table"
+   },
+   {
+    "value": "+4.0%",
+    "unit": "%",
+    "meaning": "Cap on the annual adjustment",
+    "location": "Page 2, 3.6"
+   },
+   {
+    "value": "6,120",
+    "unit": "units",
+    "meaning": "Shipment no. 01, delivered 5 Feb 2026 (express)",
+    "location": "Page 4"
+   },
+   {
+    "value": "8,120",
+    "unit": "units",
+    "meaning": "Shipment no. 02, delivered 18 Feb 2026 (express)",
+    "location": "Page 4"
+   },
+   {
+    "value": "€60,000",
+    "unit": "EUR",
+    "meaning": "Minimum monthly charge",
+    "location": "Page 1, 3.2"
+   },
+   {
+    "value": "2.5%",
+    "unit": "%",
+    "meaning": "Energy surcharge until February 2026",
+    "location": "Page 1, 3.3"
+   },
+   {
+    "value": "€185",
+    "unit": "EUR per shipment",
+    "meaning": "Express fee until February 2026",
+    "location": "Page 1, 3.4"
+   }
+  ],
+  "working": [
+   "Index change Oct 2024 to Oct 2025: 124.9 / 118.6 - 1 = 5.31%, capped at 4.0%; prices from 1 Jan 2026 rounded to the cent: 3.54, 3.28, 3.07",
+   "Delivered in February (no. 03 is delivered on 2 March): 6,120 + 8,120 = 14,240 units, all in tier 1",
+   "Base charge: 14,240 x 3.54 = 50,409.60, below the minimum charge -> charge 60,000",
+   "Energy surcharge 2.5% on the base charge only (not on the top-up): 1,260.240",
+   "Express: 2 x 185 = 370",
+   "Total: 60,000 + 1,260.240 + 370 = 61,630.240 EUR"
+  ],
+  "required_info": [
+   "States that the minimum charge applies and that the surcharge is calculated on the base charge, not on 60,000"
+  ],
+  "traps": [
+   "Surcharge on the minimum charge: 61,870.000",
+   "Minimum charge ignored: 52,039.840",
+   "Shipment no. 03 counted by dispatch date: 87,599.140",
+   "Unindexed price 3.40: 61,580.40000"
+  ],
+  "document": {
+   "file": "documents/harwick-supply-agreement-schedule-3.md",
+   "page": "1-4"
+  }
+ },
+ {
+  "id": "FC-026",
+  "category": "contract terms",
+  "difficulty": "hard",
+  "question": "For March 2026, what is the average base charge per billable HX-40 housing (base charge under Schedule 3 as amended, before surcharges and fees, divided by the billable units)? Give the result in euros (EUR), rounded to 4 decimal places.",
+  "reference_answer": {
+   "value": "3.3602",
+   "unit": "EUR",
+   "decimals": 4,
+   "exact": false
+  },
+  "numbers_used": [
+   {
+    "value": "3.40",
+    "unit": "EUR per unit",
+    "meaning": "Tier 1 price before indexation",
+    "location": "Page 1, 3.1"
+   },
+   {
+    "value": "3.15",
+    "unit": "EUR per unit",
+    "meaning": "Tier 2 price before indexation",
+    "location": "Page 1, 3.1"
+   },
+   {
+    "value": "2.95",
+    "unit": "EUR per unit",
+    "meaning": "Tier 3 price before indexation",
+    "location": "Page 1, 3.1"
+   },
+   {
+    "value": "118.6",
+    "unit": "index points",
+    "meaning": "PPI-M October 2024",
+    "location": "Page 2, index table"
+   },
+   {
+    "value": "124.9",
+    "unit": "index points",
+    "meaning": "PPI-M October 2025",
+    "location": "Page 2, index table"
+   },
+   {
+    "value": "+4.0%",
+    "unit": "%",
+    "meaning": "Cap on the annual adjustment",
+    "location": "Page 2, 3.6"
+   },
+   {
+    "value": "25,000",
+    "unit": "units",
+    "meaning": "New upper limit of tier 1",
+    "location": "Page 3, (a)"
+   },
+   {
+    "value": "55,000",
+    "unit": "units",
+    "meaning": "New upper limit of tier 2",
+    "location": "Page 3, (a)"
+   },
+   {
+    "value": "1,200",
+    "unit": "units",
+    "meaning": "Returned units",
+    "location": "Page 4, credit note"
+   }
+  ],
+  "working": [
+   "Index change Oct 2024 to Oct 2025: 124.9 / 118.6 - 1 = 5.31%, capped at 4.0%; prices from 1 Jan 2026 rounded to the cent: 3.54, 3.28, 3.07",
+   "Billable units in March: 63,400 - 1,200 = 62,200",
+   "Base charge: 209,004.00",
+   "Average: 209,004.00 / 62,200 = 3.360193 -> 3.3602 EUR"
+  ],
+  "required_info": [
+   "States the billable units (62,200) and the base charge (209,004.00)"
+  ],
+  "traps": [
+   "Simple average of the three tier prices: 3.2967",
+   "Divided by delivered units (63,400): 3.2966",
+   "Old tier limits: 3.3224"
+  ],
+  "document": {
+   "file": "documents/harwick-supply-agreement-schedule-3.md",
+   "page": "1-4"
+  }
+ }
+]

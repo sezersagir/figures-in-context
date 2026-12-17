@@ -2,5 +2,6 @@
   "EUR": ["EUR", "€", "euro", "euros"],
   "GBP": ["GBP", "£", "pound", "pounds", "pounds sterling", "sterling"],
   "USD": ["USD", "$", "US$", "dollar", "dollars"],
-  "%": ["%", "percent", "per cent", "pct"]
+  "%": ["%", "percent", "per cent", "pct"],
+  "pp": ["pp", "percentage points", "percentage point", "ppt", "ppts", "% points", "%-points"]
 }

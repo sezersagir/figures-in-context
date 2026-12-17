@@ -125,9 +125,10 @@ class WebApp(unittest.TestCase):
         log = self.request(f"/api/runs/{name}/log")[1]
         kinds = [e["kind"] for e in log["entries"]]
         run = next(r for r in self.request("/api/status")[1]["runs"] if r["name"] == name)
-        valid = 22 - run["format_errors"]
-        self.assertEqual((kinds.count("answer"), kinds.count("verdict")), (22, 3 * valid))
-        self.assertEqual(log["summary"]["requests"], 22 + 3 * valid)
+        answers = 2 * len(data.load_test_cases(data.load_config()["test_cases"]))  # two test models
+        valid = answers - run["format_errors"]
+        self.assertEqual((kinds.count("answer"), kinds.count("verdict")), (answers, 3 * valid))
+        self.assertEqual(log["summary"]["requests"], answers + 3 * valid)
         more = self.request(f"/api/runs/{name}/log?from={log['total'] - 2}")[1]
         self.assertEqual(len(more["entries"]), 2)
         cases = self.request(f"/review/{name}/api/cases")[1]["cases"]
